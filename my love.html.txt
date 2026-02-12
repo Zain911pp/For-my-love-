@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>هتبقي فالنتايني ولا إيه يا قمر؟ 💘</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Tajawal', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 50%, #ff9a8b 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: 4rem;
+      margin: 20px 10px;
+      text-shadow: 4px 4px 15px rgba(0,0,0,0.4);
+      animation: heartbeat 2s infinite;
+    }
+    .buttons {
+      position: relative;
+      margin: 50px 0;
+    }
+    button {
+      padding: 18px 50px;
+      font-size: 2rem;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    #yes {
+      background: #ff3366;
+      color: white;
+      margin: 0 60px;
+    }
+    #yes:hover {
+      transform: scale(1.2);
+      background: #e6004d;
+      box-shadow: 0 15px 35px rgba(255,51,102,0.5);
+    }
+    #no {
+      background: #2c3e50;
+      color: white;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #no:hover {
+      background: #1a252f;
+    }
+    .hearts {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .heart {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: fall linear infinite;
+      opacity: 0.9;
+      user-select: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-120vh) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(720deg); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.8rem; }
+      button { font-size: 1.6rem; padding: 15px 35px; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <h1>يا **[غيّر هنا اسمها أو لقبها الحلو زي "يا قلب زين" أو "يا قمر"]** 💕<br>هتبقي فالنتايني ولا إيه؟ 😍</h1>
+
+  <div class="buttons">
+    <button id="yes">أيوة طبعًا يا حبيبي! 💖</button>
+    <button id="no">لأ</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const hearts = document.getElementById('hearts');
+
+    // الـ No يهرب لما الماوس يقرب (أذكى من عشوائي)
+    document.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const mouseX = e.clientX;
+      const mouseY = e.clientY;
+
+      const distX = mouseX - (rect.left + rect.width / 2);
+      const distY = mouseY - (rect.top + rect.height / 2);
+      const distance = Math.sqrt(distX**2 + distY**2);
+
+      if (distance < 120) {  // لو الماوس قرب أوي
+        let newX = rect.left + (Math.random() > 0.5 ? 200 : -200) + (Math.random() * 100 - 50);
+        let newY = rect.top + (Math.random() > 0.5 ? 200 : -200) + (Math.random() * 100 - 50);
+
+        // خلّيه ما يخرجش بره الشاشة
+        newX = Math.max(50, Math.min(window.innerWidth - 200, newX));
+        newY = Math.max(50, Math.min(window.innerHeight - 100, newY));
+
+        noBtn.style.left = newX + 'px';
+        noBtn.style.top = newY + 'px';
+        noBtn.style.position = 'fixed';
+        noBtn.style.transform = 'translate(0)';
+      }
+    });
+
+    // لما تضغط أيوة
+    yesBtn.addEventListener('click', () => {
+      alert("ياهوووو! ده أحلى قرار في الدنيا يا **[اسمها]** 🥹💍\nأنا بحبك أوي أوي، وفالنتاين ده هيبقى بداية حاجات أحلى كتير معاكي! 🌹😘");
+      // لو عايز تضيف صفحة ثانية: window.location = "yes.html";
+      // أو تضيف confetti.js أو صوركم
+    });
+
+    // قلوب تتساقط بألوان مختلفة
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = ['❤️', '💖', '💕', '💗', '💞'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+      heart.style.color = `hsl(${Math.random()*60 + 330}, 90%, 60%)`; // درجات وردي-أحمر
+      hearts.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 300); // أكتر قلوب = أحلى جو
+  </script>
+
+</body>
+</html>
